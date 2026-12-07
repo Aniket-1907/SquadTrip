@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's Plan the Trip</title>
+<style>
+:root{--ink:#18231f;--muted:#65736d;--cream:#f5f3eb;--paper:#fffefa;--green:#244f3e;--lime:#d7ef8b;--line:#e5e6dc}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(1050px,calc(100% - 30px));margin:auto}nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:-.6px}.logo span{color:#6b8b4e}.navnote{font-size:12px;color:var(--muted)}
+.hero{min-height:350px;border-radius:24px;padding:clamp(26px,6vw,60px);display:flex;align-items:end;color:#fff;background:linear-gradient(90deg,#10251edb,#10251e22),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover;margin-bottom:28px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);font-weight:800}
+h1{font-size:clamp(42px,7vw,72px);letter-spacing:-3px;line-height:.98;margin:13px 0}
+.hero p{max-width:550px;color:#edf2ed;line-height:1.6;margin:0}
+main{display:grid;grid-template-columns:245px 1fr;gap:22px;align-items:start;margin-bottom:55px}
+aside{position:sticky;top:15px;background:var(--green);color:white;border-radius:18px;padding:23px}
+aside h3{margin:0 0 10px}aside p,.step,.tip{font-size:13px;line-height:1.6;color:#dce7df}.step{margin:15px 0}.tip{padding:12px;background:#ffffff14;border-radius:12px;margin-top:20px}
+form{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,34px)}
+.section{padding-bottom:25px;margin-bottom:25px;border-bottom:1px solid var(--line)}.section:last-of-type{border:0;margin:0;padding:0}
+.head{display:flex;gap:12px;align-items:center;margin-bottom:18px}.ico{width:38px;height:38px;background:#eef3e5;border-radius:11px;display:grid;place-items:center;font-size:18px}
+h2{font-size:19px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}
+label{font-size:12px;font-weight:750;color:#34443b}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dfe3d9;border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#78965d;box-shadow:0 0 0 3px #d7ef8b55}textarea{min-height:85px;resize:vertical}
+.destinations{display:grid;gap:10px}.destination{display:grid;grid-template-columns:1.5fr .7fr .7fr 36px;gap:8px;padding:11px;background:#f7f8f2;border:1px solid #e9ebdf;border-radius:12px;align-items:end}
+.destination label{font-size:10px}.destination input{padding:10px;font-size:12px}.remove{height:38px;border:0;background:#f3e6df;color:#a94d2c;border-radius:9px;font-size:18px}
+.add{margin-top:10px;border:1px dashed #9eae91;background:transparent;color:var(--green);padding:10px 13px;border-radius:10px;font-size:12px;font-weight:750}
+.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{position:relative}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice span{display:block;border:1px solid #dfe3d9;padding:9px 12px;border-radius:30px;font-size:12px;cursor:pointer}.choice input:checked+span{background:#edf4df;border-color:#78965d;color:#294b34;font-weight:750}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:25px}.note{font-size:11px;line-height:1.5;color:var(--muted);max-width:270px}
+.submit{border:0;border-radius:11px;padding:14px 20px;background:var(--green);color:white;font-weight:800}.submit:disabled{opacity:.6;cursor:wait}
+.status{display:none;margin-top:16px;padding:13px;border-radius:11px;font-size:13px}.status.ok{display:block;background:#edf5e4;color:#294b34}.status.err{display:block;background:#fff0eb;color:#963e27}
+footer{text-align:center;color:#89938d;font-size:11px;padding:0 0 28px}
+@media(max-width:760px){main{grid-template-columns:1fr}aside{position:static}.hero{min-height:330px}}@media(max-width:520px){.navnote{display:none}.grid{grid-template-columns:1fr}.full{grid-column:auto}.destination{grid-template-columns:1fr 1fr 34px}.destination .place{grid-column:1/-1}.destination .remove{grid-column:3;grid-row:1}.actions{flex-direction:column;align-items:stretch}.submit{width:100%}.hero{border-radius:17px}}
+</style>
+</head>
+<body><div class="wrap">
+<nav><div class="logo">SQUAD TRIP PLANNER <span>✳</span></div><div class="navnote">A TRIP WE'LL ALL REMEMBER</div></nav>
+<header class="hero"><div><div class="eyebrow">A little planning. A lot of memories.</div><h1>Hey, squad.<br>Let's get going.</h1><p>Sparsh, Kshitiz, Rahul, Takshu and Diya — this one's for you. Fill in your ideas so we can plan a trip that works for everyone.</p></div></header>
+<main>
+<aside><h3>Hey, friends! 👋</h3><p>Please submit your own response once. Add the places you want to visit, how long you'd stay and the budget you're comfortable with.</p>
+<div class="step">01 · Tell us who's filling this in</div><div class="step">02 · Pick places & duration</div><div class="step">03 · Set your budget</div><div class="step">04 · Share your dates & vibes</div>
+<div class="tip">🔒 One response per email address. Your answers are saved to the shared trip-planning sheet — no emails are sent.</div></aside>
+<form id="tripForm">
+<div class="section"><div class="head"><div class="ico">🙋</div><div><h2>Who's filling this in?</h2><p class="sub">Choose your name and enter your email.</p></div></div>
+<div class="grid">
+<div class="field"><label for="name">Your name *</label><select id="name" required><option value="">Select your name</option><option>Sparsh</option><option>Kshitiz</option><option>Rahul</option><option>Takshu</option><option>Diya</option></select></div>
+<div class="field"><label for="email">Email address *</label><input id="email" type="email" required placeholder="you@example.com"></div>
+<div class="field"><label for="phone">WhatsApp number (optional)</label><input id="phone" placeholder="+91..."></div>
+<div class="field"><label for="people">Bringing anyone along?</label><select id="people"><option>Just me</option><option>+1</option><option>+2</option><option>+3 or more</option></select></div>
+</div></div>
+<div class="section"><div class="head"><div class="ico">📍</div><div><h2>Where should we go?</h2><p class="sub">Add multiple destinations and how long you'd spend at each.</p></div></div>
+<div id="destinations" class="destinations"><div class="destination"><div class="field place"><label>Destination *</label><input class="dest-place" placeholder="e.g. Manali" required></div><div class="field"><label>Days</label><input class="dest-days" type="number" min="1" placeholder="3"></div><div class="field"><label>Nights</label><input class="dest-nights" type="number" min="0" placeholder="2"></div><button class="remove" type="button" disabled style="opacity:.3">×</button></div></div>
+<button class="add" id="addDestination" type="button">＋ Add another destination</button>
+<div class="field" style="margin-top:17px"><label>What kind of trip are you imagining?</label><div class="choices">
+<label class="choice"><input type="checkbox" name="vibe" value="Mountains"><span>🏔️ Mountains</span></label><label class="choice"><input type="checkbox" name="vibe" value="Beach"><span>🏖️ Beach</span></label><label class="choice"><input type="checkbox" name="vibe" value="Adventure"><span>🧗 Adventure</span></label><label class="choice"><input type="checkbox" name="vibe" value="Road trip"><span>🚗 Road trip</span></label><label class="choice"><input type="checkbox" name="vibe" value="City & food"><span>🍜 City & food</span></label><label class="choice"><input type="checkbox" name="vibe" value="Relaxed"><span>🌴 Relaxed</span></label></div></div>
+<div class="field" style="margin-top:15px"><label for="otherPlaces">Other places on your wishlist</label><textarea id="otherPlaces" placeholder="Any other destinations..."></textarea></div></div>
+<div class="section"><div class="head"><div class="ico">💸</div><div><h2>What's your budget?</h2><p class="sub">Give an honest number so the plan stays realistic.</p></div></div>
+<div class="grid">
+<div class="field"><label for="budget">Total budget per person (₹) *</label><select id="budget" required><option value="">Choose a range</option><option>Below ₹5,000</option><option>₹5,000 – ₹8,000</option><option>₹8,000 – ₹12,000</option><option>₹12,000 – ₹18,000</option><option>₹18,000 – ₹25,000</option><option>₹25,000 – ₹35,000</option><option>₹35,000+</option><option>Flexible — depends on the plan</option></select></div>
+<div class="field"><label for="stretch">Maximum stretch budget</label><input id="stretch" placeholder="e.g. ₹15,000"></div>
+<div class="field"><label for="stay">Stay preference</label><select id="stay"><option>No preference</option><option>Hostel / dorm</option><option>Budget hotel</option><option>Homestay</option><option>Resort / premium hotel</option><option>Camping</option><option>Mix of options</option></select></div>
+<div class="field"><label for="spending">Spending style</label><select id="spending"><option>Keep it budget-friendly</option><option>Balanced — comfort matters</option><option>Happy to spend for experiences</option></select></div>
+</div></div>
+<div class="section"><div class="head"><div class="ico">🗓️</div><div><h2>When are you free?</h2><p class="sub">Share your availability so we can find dates that work.</p></div></div>
+<div class="grid">
+<div class="field"><label for="startDate">Earliest date you can leave</label><input id="startDate" type="date"></div><div class="field"><label for="endDate">Latest date you can return</label><input id="endDate" type="date"></div>
+<div class="field"><label for="flexibility">Date flexibility</label><select id="flexibility"><option>Very flexible</option><option>Can adjust by 1–2 days</option><option>Only specific dates</option><option>Weekends only</option></select></div>
+<div class="field"><label for="duration">Ideal trip duration</label><select id="duration"><option value="">Choose duration</option><option>Weekend (2–3 days)</option><option>4–5 days</option><option>6–7 days</option><option>8–10 days</option><option>10+ days</option></select></div>
+</div></div>
+<div class="section"><div class="head"><div class="ico">🚆</div><div><h2>How do you want to travel?</h2><p class="sub">Pick all options you're comfortable with.</p></div></div>
+<div class="field"><label>Preferred transport</label><div class="choices">
+<label class="choice"><input type="checkbox" name="transport" value="Train"><span>🚆 Train</span></label><label class="choice"><input type="checkbox" name="transport" value="Bus"><span>🚌 Bus</span></label><label class="choice"><input type="checkbox" name="transport" value="Flight"><span>✈️ Flight</span></label><label class="choice"><input type="checkbox" name="transport" value="Self-drive"><span>🚙 Self-drive</span></label><label class="choice"><input type="checkbox" name="transport" value="Bike"><span>🏍️ Bike</span></label><label class="choice"><input type="checkbox" name="transport" value="Any"><span>Anything works</span></label></div></div>
+<div class="grid" style="margin-top:16px"><div class="field"><label for="departure">Starting city</label><input id="departure" placeholder="e.g. Delhi"></div><div class="field"><label for="food">Food preference</label><select id="food"><option>No preference</option><option>Vegetarian</option><option>Non-vegetarian</option><option>Vegan</option><option>Other dietary needs</option></select></div></div></div>
+<div class="section"><div class="head"><div class="ico">✨</div><div><h2>Any other ideas?</h2><p class="sub">Must-dos, dealbreakers or anything else.</p></div></div>
+<div class="grid"><div class="field full"><label for="must">Must-do activities or experiences</label><textarea id="must" placeholder="Trekking, paragliding, cafes, sightseeing..."></textarea></div><div class="field full"><label for="avoid">Anything you'd rather avoid?</label><textarea id="avoid" placeholder="Long hikes, overnight buses, packed schedules..."></textarea></div><div class="field full"><label for="notes">Other suggestions or concerns</label><textarea id="notes" placeholder="Anything else the group should know..."></textarea></div></div></div>
+<div class="actions"><div class="note">One submission per email address. Responses are saved to the shared spreadsheet; no email notifications are sent.</div><button class="submit" id="submitBtn" type="submit">Submit my trip ideas ↗</button></div>
+<div id="status" class="status" role="status"></div>
+</form></main><footer>MADE FOR SPARSH, KSHITIZ, RAHUL, TAKSHU & DIYA ✳</footer></div>
+<script>
+const $=id=>document.getElementById(id);
+$("addDestination").addEventListener("click",()=>{
+ const row=document.createElement("div");row.className="destination";
+ row.innerHTML='<div class="field place"><label>Destination</label><input class="dest-place" placeholder="e.g. Kasol"></div><div class="field"><label>Days</label><input class="dest-days" type="number" min="1" placeholder="2"></div><div class="field"><label>Nights</label><input class="dest-nights" type="number" min="0" placeholder="1"></div><button class="remove" type="button" aria-label="Remove destination">×</button>';
+ row.querySelector(".remove").addEventListener("click",()=>row.remove());$("destinations").appendChild(row);
+});
+function val(id){return $(id).value.trim()}
+function checked(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
+$("tripForm").addEventListener("submit",e=>{
+ e.preventDefault();const btn=$("submitBtn"),status=$("status");
+ const destinations=[...document.querySelectorAll(".destination")].map(row=>({place:row.querySelector(".dest-place").value.trim(),days:row.querySelector(".dest-days").value,nights:row.querySelector(".dest-nights").value})).filter(d=>d.place);
+ if(!destinations.length){status.className="status err";status.textContent="Please add at least one destination.";return;}
+ const data={name:val("name"),email:val("email"),phone:val("phone"),people:val("people"),destinations,vibe:checked("vibe"),otherPlaces:val("otherPlaces"),budget:val("budget"),stretch:val("stretch"),stay:val("stay"),spending:val("spending"),startDate:val("startDate"),endDate:val("endDate"),flexibility:val("flexibility"),duration:val("duration"),transport:checked("transport"),departure:val("departure"),food:val("food"),must:val("must"),avoid:val("avoid"),notes:val("notes")};
+ btn.disabled=true;btn.textContent="Submitting…";status.className="status";status.textContent="";
+ google.script.run.withSuccessHandler(result=>{
+  btn.disabled=false;btn.textContent="Submit my trip ideas ↗";
+  status.className="status "+(result.ok?"ok":"err");status.textContent=result.message;
+  if(result.ok){$("tripForm").reset();$("destinations").innerHTML='<div class="destination"><div class="field place"><label>Destination *</label><input class="dest-place" placeholder="e.g. Manali" required></div><div class="field"><label>Days</label><input class="dest-days" type="number" min="1" placeholder="3"></div><div class="field"><label>Nights</label><input class="dest-nights" type="number" min="0" placeholder="2"></div><button class="remove" type="button" disabled style="opacity:.3">×</button></div>';}
+ }).withFailureHandler(err=>{
+  btn.disabled=false;btn.textContent="Submit my trip ideas ↗";status.className="status err";status.textContent=err&&err.message?err.message:"Something went wrong. Please try again.";
+ }).submitResponse(data);
+});
+</script></body></html>
